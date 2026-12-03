@@ -1,0 +1,10 @@
+GEOMETRY WARS - computer graphics implementation notes (describes the code as written)
+Rendering: GraphicsEngine/PixelRenderer owns a uint[1280*720] buffer; the WinForms host copies it into a Bitmap each frame (letterboxed). No GDI+ drawing primitives are used for game content.
+Lines: LineAlgorithms - DDA (float increments), Bresenham (integer error term, all octants), Midpoint (decision variable; differs from Bresenham on exact ties). Circles: midpoint and Bresenham (8-way symmetry); ellipse: midpoint 2-region. Selected via AlgorithmSelector/ShapeDrawer and the Settings screen.
+Fills: scanline (edge table style), boundary fill and flood fill (iterative stack, 4/8 connectivity). Boundary/flood run on small scratch buffers for enemy shapes.
+Clipping: Cohen-Sutherland with outcode trace shown in the Lab.
+Transformations: Matrix3x3 homogeneous, Transformation2D (translate/rotate/scale/shear/reflect, composition order T*R*S), GeometryTransformer applies matrices to ship/enemy hulls each frame.
+Motion: fixed-step accumulator (MotionManager, 1/120 s, clamped 0.1 s) for frame-rate independence; MotionObject with force, friction, max speed; Easing and Tween; SteeringBehaviors (seek, flee, pursuit, evade, orbit, predictive InterceptPoint); ObjectPool for projectiles/particles; ParticleSystem with cap; CameraShake (trauma decay); TrailSystem.
+Collision: circle-circle, circle-rect, circle-polygon, SAT polygon-polygon, point-in-polygon, uniform SpatialGrid broad phase.
+Game: WaveManager (boss every 5th wave), 6 enemy types, power-ups (health, rapid, multi, damage, shield), special attack shockwave, score/combo, achievements, JSON saves with safe write.
+Limitations: per-frame Matrix allocations (GC churn); Lab is an in-engine screen not a separate Form; project layout differs from the suggested folder tree.

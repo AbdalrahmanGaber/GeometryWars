@@ -1,0 +1,117 @@
+TEST REPORT (generated from the actual run at Thu Dec  3 06:48:01 EET 2026)
+Environment: Linux, .NET SDK 8.0.428, xunit. Core logic + headless UI renderer only. NOT run on Windows. WinForms host, MCI audio, fullscreen, real mouse/keyboard, DPI: NOT tested.
+
+Result: 103 passed, 0 failed (xunit theory cases counted individually).
+
+Covered: line/circle/ellipse algorithms, fills (incl. 4 vs 8 connectivity), Cohen-Sutherland, 3x3 matrices/transform composition, collision (circle/rect/polygon/SAT incl. rotated, touching), fixed-step frame-rate independence, steering, interception, particles/pool/shake/trails, gameplay (arena bounds, shooting, waves, power-ups, damage, i-frames, game over, pause/restart, special, save/load, corrupt/missing save), UI flow (menu keys, pause, all screens render), headless bot 40 s run.
+
+NOT covered by automated tests: boss fight played to the end (only boss wave generation is asserted), achievements unlock edge cases, Lab drag handles with a real mouse, audio, Windows window behaviour.
+
+Added in final revision: main-menu credit text 'Developed by 0xΛBDØ_' (test checks that the text region is drawn; glyphs for the Greek capital lambda and O-with-stroke were added to the built-in font and checked visually in a headless render).
+
+Bug fix (user report from a real Windows run): Pause -> MAIN MENU crashed. Cause: the game object was set to null while the screen was still fading out, so the next frames threw NullReferenceException until the repeated-error dialog. Reproduced headlessly (NullReferenceException in GameScreen.Frame), fixed, regression test PauseMainMenuRegression added (pause -> main menu -> play again, 3 rounds, plus game-over path). The error dialog now shows the exception type and message.
+
+Individual results:
+  Passed GeometryWars.Tests.AlgorithmTests.AlgorithmSelector_UsesChosenAlgorithm_NoSilentSubstitution
+  Passed GeometryWars.Tests.AlgorithmTests.BoundaryFill_And_FloodFill_FillExactInterior
+  Passed GeometryWars.Tests.AlgorithmTests.Bresenham_And_Midpoint_Agree_Except_OnTies
+  Passed GeometryWars.Tests.AlgorithmTests.Circle_Midpoint_And_Bresenham
+  Passed GeometryWars.Tests.AlgorithmTests.Circle_NegativeRadius_DrawsNothing
+  Passed GeometryWars.Tests.AlgorithmTests.CohenSutherland_AllCases
+  Passed GeometryWars.Tests.AlgorithmTests.CohenSutherland_Random_ResultInsideAndOnOriginalLine
+  Passed GeometryWars.Tests.AlgorithmTests.Ellipse_DegenerateDimensions
+  Passed GeometryWars.Tests.AlgorithmTests.Ellipse_Midpoint(rx: 1, ry: 8)
+  Passed GeometryWars.Tests.AlgorithmTests.Ellipse_Midpoint(rx: 10, ry: 20)
+  Passed GeometryWars.Tests.AlgorithmTests.Ellipse_Midpoint(rx: 20, ry: 10)
+  Passed GeometryWars.Tests.AlgorithmTests.Ellipse_Midpoint(rx: 30, ry: 2)
+  Passed GeometryWars.Tests.AlgorithmTests.Ellipse_Midpoint(rx: 5, ry: 5)
+  Passed GeometryWars.Tests.AlgorithmTests.Fill_Bounds_And_SafeTermination
+  Passed GeometryWars.Tests.AlgorithmTests.Fill_Connectivity_DiagonalGap
+  Passed GeometryWars.Tests.AlgorithmTests.Fill_Leaks_When_SeedOutsideShape
+  Passed GeometryWars.Tests.AlgorithmTests.Line_Horizontal_And_Vertical_AreExact
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Bresenham", x1: -5, y1: -3, x2: 6, y2: 8)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Bresenham", x1: 0, y1: 0, x2: 1, y2: 1)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Bresenham", x1: 0, y1: 0, x2: 10, y2: 0)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Bresenham", x1: 0, y1: 0, x2: 10, y2: 4)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Bresenham", x1: 0, y1: 10, x2: 10, y2: 0)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Bresenham", x1: 0, y1: 5, x2: 17, y2: -9)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Bresenham", x1: 10, y1: 10, x2: 0, y2: 0)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Bresenham", x1: 2, y1: 2, x2: 5, y2: 20)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Bresenham", x1: 20, y1: 2, x2: 4, y2: 3)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Bresenham", x1: 3, y1: 3, x2: 3, y2: 12)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Bresenham", x1: 7, y1: 7, x2: 7, y2: 7)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "DDA", x1: -5, y1: -3, x2: 6, y2: 8)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "DDA", x1: 0, y1: 0, x2: 1, y2: 1)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "DDA", x1: 0, y1: 0, x2: 10, y2: 0)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "DDA", x1: 0, y1: 0, x2: 10, y2: 4)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "DDA", x1: 0, y1: 10, x2: 10, y2: 0)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "DDA", x1: 0, y1: 5, x2: 17, y2: -9)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "DDA", x1: 10, y1: 10, x2: 0, y2: 0)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "DDA", x1: 2, y1: 2, x2: 5, y2: 20)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "DDA", x1: 20, y1: 2, x2: 4, y2: 3)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "DDA", x1: 3, y1: 3, x2: 3, y2: 12)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "DDA", x1: 7, y1: 7, x2: 7, y2: 7)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Midpoint", x1: -5, y1: -3, x2: 6, y2: 8)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Midpoint", x1: 0, y1: 0, x2: 1, y2: 1)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Midpoint", x1: 0, y1: 0, x2: 10, y2: 0)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Midpoint", x1: 0, y1: 0, x2: 10, y2: 4)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Midpoint", x1: 0, y1: 10, x2: 10, y2: 0)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Midpoint", x1: 0, y1: 5, x2: 17, y2: -9)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Midpoint", x1: 10, y1: 10, x2: 0, y2: 0)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Midpoint", x1: 2, y1: 2, x2: 5, y2: 20)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Midpoint", x1: 20, y1: 2, x2: 4, y2: 3)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Midpoint", x1: 3, y1: 3, x2: 3, y2: 12)
+  Passed GeometryWars.Tests.AlgorithmTests.Line_IsCorrect(name: "Midpoint", x1: 7, y1: 7, x2: 7, y2: 7)
+  Passed GeometryWars.Tests.AlgorithmTests.Lines_RandomProperty_ReversedEndpointsSameCountAndEndpoints
+  Passed GeometryWars.Tests.AlgorithmTests.Scanline_Degenerate_NoCrash
+  Passed GeometryWars.Tests.AlgorithmTests.Scanline_Rectangle_FillsExpectedArea
+  Passed GeometryWars.Tests.AlgorithmTests.Scanline_Triangle_Diamond_Concave_SharedVertices
+  Passed GeometryWars.Tests.AlgorithmTests.ShapeDrawer_ClipsToViewport_NoPixelsOutside
+  Passed GeometryWars.Tests.AlgorithmTests.ShapeDrawer_FillPolygon_AllAlgorithms_FillCenter(algo: BoundaryFill)
+  Passed GeometryWars.Tests.AlgorithmTests.ShapeDrawer_FillPolygon_AllAlgorithms_FillCenter(algo: FloodFill)
+  Passed GeometryWars.Tests.AlgorithmTests.ShapeDrawer_FillPolygon_AllAlgorithms_FillCenter(algo: Scanline)
+  Passed GeometryWars.Tests.CollisionTests.CircleCircle
+  Passed GeometryWars.Tests.CollisionTests.CirclePolygon
+  Passed GeometryWars.Tests.CollisionTests.CircleRect
+  Passed GeometryWars.Tests.CollisionTests.PointInPolygon_And_Grid
+  Passed GeometryWars.Tests.CollisionTests.PolygonPolygon_SAT
+  Passed GeometryWars.Tests.CreditTests.MenuShowsDevelopedByCredit_ExactCharacters
+  Passed GeometryWars.Tests.GameplayTests.BossWave_IsEveryFifth_AndBuildsBoss
+  Passed GeometryWars.Tests.GameplayTests.Damage_Invulnerability_GameOver
+  Passed GeometryWars.Tests.GameplayTests.KillingEnemy_GivesScoreAndKill
+  Passed GeometryWars.Tests.GameplayTests.Pause_StopsSimulation_Resume_Continues_Restart_Resets
+  Passed GeometryWars.Tests.GameplayTests.PlayerStaysInsideArena
+  Passed GeometryWars.Tests.GameplayTests.PowerUps_ApplyEffects
+  Passed GeometryWars.Tests.GameplayTests.SaveLoad_RoundTrip_Corrupt_Missing
+  Passed GeometryWars.Tests.GameplayTests.Shield_BlocksDamage
+  Passed GeometryWars.Tests.GameplayTests.ShootingCreatesProjectiles_AndWavesSpawnEnemies
+  Passed GeometryWars.Tests.GameplayTests.SpecialAttack_NeedsCharge
+  Passed GeometryWars.Tests.MotionTests.Acceleration_Friction_Deceleration
+  Passed GeometryWars.Tests.MotionTests.CameraShake_DecaysToZero_AndCanBeDisabled
+  Passed GeometryWars.Tests.MotionTests.EnemyBehaviours_AreDistinct
+  Passed GeometryWars.Tests.MotionTests.FrameRateIndependent_FixedStep
+  Passed GeometryWars.Tests.MotionTests.LargeDeltaTime_IsClamped_AndStepsCapped
+  Passed GeometryWars.Tests.MotionTests.ObjectPool_Reuses
+  Passed GeometryWars.Tests.MotionTests.ParticleLifetime_Pooling_Cap
+  Passed GeometryWars.Tests.MotionTests.PredictiveInterception_MeetsTarget
+  Passed GeometryWars.Tests.MotionTests.ProjectileMotion_ConsistentSpeed_Lifetime_Cleanup
+  Passed GeometryWars.Tests.MotionTests.RotationInterpolation_ShortestPath
+  Passed GeometryWars.Tests.MotionTests.Steering_Seek_Flee_Orbit_Pursuit_Evade
+  Passed GeometryWars.Tests.MotionTests.TrailCleanup
+  Passed GeometryWars.Tests.PauseMainMenuRegression.Pause_MainMenu_ThenPlayAgain_Repeats_WithoutException
+  Passed GeometryWars.Tests.SnapshotTests.AllScreensRender_Snapshots
+  Passed GeometryWars.Tests.SnapshotTests.MenuToGameplayToGameOver_Snapshots
+  Passed GeometryWars.Tests.TransformationTests.ArbitraryPivot_PivotIsFixedPoint_AndOthersRotateAroundIt
+  Passed GeometryWars.Tests.TransformationTests.Combined_Transformation2D_MatchesManualOrder_AndReset
+  Passed GeometryWars.Tests.TransformationTests.GeometryTransformer_PreservesOriginalCoordinates
+  Passed GeometryWars.Tests.TransformationTests.MatrixMultiplication_IdentityAssociativeNonCommutative
+  Passed GeometryWars.Tests.TransformationTests.Reflections
+  Passed GeometryWars.Tests.TransformationTests.RegularPolygon_VertexCount_And_Radius
+  Passed GeometryWars.Tests.TransformationTests.Rotation90
+  Passed GeometryWars.Tests.TransformationTests.Scaling
+  Passed GeometryWars.Tests.TransformationTests.Shearing
+  Passed GeometryWars.Tests.TransformationTests.Translation
+  Passed GeometryWars.Tests.UiFlowTests.FullscreenSetting_FlagToggles
+  Passed GeometryWars.Tests.UiFlowTests.MenuNavigation_Down_Enter_ReachesOtherScreens_AndEveryScreenRenders
+  Passed GeometryWars.Tests.UiFlowTests.Menu_Enter_StartsGame_Escape_Pauses_Resumes
+  Passed GeometryWars.Tests.VideoFrames.DumpTutorialFrames
